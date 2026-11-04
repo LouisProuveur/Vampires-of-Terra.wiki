@@ -115,6 +115,43 @@ The different values that can be passed to the API go through different validato
 * player_id: required, latin or numeric characters including `-` and `_`, between 1 and 24 runes
 * max_players: required, number between 1 and 24
 
+# Websocket specification
+
+The websocket communications take place as exchanges of events, where an event is has a type and a payload. An event is represented as json data with the following structure:
+
+```json
+{
+    "type": integer representing the type of event
+    "payload": json data representing the payload
+}
+```
+
+## Private Message Event (Type = 1)
+
+The first type of event is the private message: a message destined to a specific subset of the players. When the backend receives such an event, it will forward its message to all the players specified in the event.
+
+The payload of a private message must have the following structure:
+
+```json
+    "to": list of the players that should receive the message
+    "from": name of the player who sent the message
+    "message": the message
+```
+
+NOTE: from is overridden by the server to prevent spoofing, the field will be replaced by the name of the player associated with the connection that sent the original message
+
+## Broadcast Message Event (Type = 2)
+
+The second type of event is the broadcast message: a message destined to all the players in the game. When the backend receives such an event, it will forward its message to all players connected to the game.
+
+The payload of a broadcast message has the following structure:
+```json
+    "from": optional, name of the player who sent the message
+    "message": the message
+```
+
+NOTE: from is overridden by the server to prevent spoofing, the field will be replaced by the name of the player associated with the connection that sent the original message
+
 # Backend
 
 The backend is the center-piece of the whole architecture. It is the source of truth regarding the state of the game and the place where all transactions and exchanges happen. 
