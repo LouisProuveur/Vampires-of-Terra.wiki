@@ -106,6 +106,15 @@ The server will then wait for 5 seconds for client authentication. If the client
 If the connection is not upgraded: the server can respond with the following HTTP status code:
 * 404 Not Found: game with ID `<id>` does not exist
 
+## API payload validation
+
+The different values that can be passed to the API go through different validators. Any deviation from these specifications will result in a 400 Bad Request response from the server.
+
+* game_id: required, alphanumeric, between 1 and 10 runes
+* password: required, between 1 and 72 characters
+* player_id: required, latin or numeric characters including `-` and `_`, between 1 and 24 runes
+* max_players: required, number between 1 and 24
+
 # Backend
 
 The backend is the center-piece of the whole architecture. It is the source of truth regarding the state of the game and the place where all transactions and exchanges happen. 
